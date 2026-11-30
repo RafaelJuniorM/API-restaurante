@@ -1,0 +1,18 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "main": "index.js",
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RafaelJuniorM/API-restaurante.git"
+  },
+  "keywords": [],
+  "author": "Rafael Martins",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RafaelJuniorM/API-restaurante/issues"
+  },
+  "homepage": "https://github.com/RafaelJuniorM/API-restaurante#readme",
+  "description": "API para um restaurante"
+}
