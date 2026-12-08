@@ -3,5 +3,5 @@ type ProductType ={
     name:string,
     price:number,
     created_at:Date,
-    updated_at:Date
+    update_at:Date
 }
