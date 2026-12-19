@@ -52,7 +52,16 @@ class OrdersController {
 
     async index(request: Request, response: Response, next: NextFunction) {
         try{
-            return response.json()
+
+            const {table_session_id} = request.params
+
+            // pega no banco de dados da tabela orders o pedido com o ID selecionado 
+            const orders = await knex("orders")
+            .select("orders.id", "orders.table_session_id", "orders.product_id","products.name","orders.price", "orders.quantity")
+            .join("products","products.id", "orders.product_id")
+            .where({table_session_id})
+
+            return response.json(orders)
         }catch(error){
             next(error)
         }
