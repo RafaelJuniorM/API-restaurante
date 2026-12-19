@@ -3,7 +3,7 @@ import {z} from "zod"
 import {knex} from "@/database/knex"
 import { AppError } from "@/utils/AppError"
 
-
+// criando metodos
 class OrdersController {
     async create(request: Request, response: Response, next: NextFunction) {
         try {
@@ -31,14 +31,31 @@ class OrdersController {
             if(!product){
                 throw new AppError("product not found")
             }
-          
+            
+            // salvando o pedido no banco de dados
+            await knex<OrderType>("orders").insert({
+                product_id,
+                table_session_id,
+                quantity,
+                price: product.price
+            })
 
+
+            
             return response.status(201).json(product)
 
         } catch(error){
             next(error);
         }
 
+    }
+
+    async index(request: Request, response: Response, next: NextFunction) {
+        try{
+            return response.json()
+        }catch(error){
+            next(error)
+        }
     }
 
 }
